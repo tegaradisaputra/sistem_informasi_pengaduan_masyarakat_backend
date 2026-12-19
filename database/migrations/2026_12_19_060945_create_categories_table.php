@@ -16,7 +16,6 @@ return new class extends Migration
             $table->string('name');
             $table->text('description');
             $table->boolean('is_active')->default(true); // menandakan kategori masih aktif
-            $table->text('description');
             $table->timestamps();
         });
     }
