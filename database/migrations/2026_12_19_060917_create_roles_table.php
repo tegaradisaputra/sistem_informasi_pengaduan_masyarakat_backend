@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('name')->unique(); // warga, admin, petugas
             $table->timestamps();
+
+            $table->softDeletes();
         });
     }
 

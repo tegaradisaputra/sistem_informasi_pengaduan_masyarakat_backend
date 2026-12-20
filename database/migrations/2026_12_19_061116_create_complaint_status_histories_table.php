@@ -28,6 +28,8 @@ return new class extends Migration
             $table->boolean('is_public')->default(true); // apakah catatan terlihat oleh pelapor (warga)
 
             $table->timestamps();
+
+            $table->softDeletes();
         });
     }
 

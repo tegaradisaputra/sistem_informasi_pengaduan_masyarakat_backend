@@ -26,6 +26,8 @@ return new class extends Migration
             $table->string('phone', 25)->nullable();
             $table->rememberToken();
             $table->timestamps();
+
+            $table->softDeletes();
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {

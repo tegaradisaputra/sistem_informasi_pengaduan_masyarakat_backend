@@ -28,6 +28,8 @@ return new class extends Migration
             $table->string('attachment_type'); // jenis lampiran cth: report, resolution
 
             $table->timestamps();
+
+            $table->softDeletes();
         });
     }
 

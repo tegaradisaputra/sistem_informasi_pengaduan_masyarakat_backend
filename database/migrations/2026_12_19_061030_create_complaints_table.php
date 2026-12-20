@@ -32,6 +32,8 @@ return new class extends Migration
             $table->timestamp('submitted_at');
 
             $table->timestamps();
+
+            $table->softDeletes();
         });
     }
 

@@ -31,6 +31,8 @@ return new class extends Migration
             $table->timestamp('unassigned_at')->nullable(); // waktu penugasan berakhir/ dialihkan
 
             $table->timestamps();
+
+            $table->softDeletes();
         });
     }
 
