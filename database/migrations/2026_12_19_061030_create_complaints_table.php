@@ -27,8 +27,8 @@ return new class extends Migration
             $table->text('description');
             $table->text('location_text');
             $table->decimal('latitude', 10, 8)->nullable();
-            $table->decimal('longitude', 10, 8)->nullable();
-            $table->string('status'); // status terkini ('submitted', 'verified', 'in_progress', 'resolve', 'rejected')
+            $table->decimal('longitude', 11, 8)->nullable();
+            $table->string('status'); // status terkini ('submitted', 'verified', 'in_progress', 'resolved', 'rejected')
             $table->timestamp('submitted_at');
 
             $table->timestamps();

@@ -14,8 +14,7 @@ return new class extends Migration
         Schema::create('notifications', function (Blueprint $table) {
             $table->id();
             $table->string('type');
-            $table->string('notifable_type');
-            $table->bigInteger('notifable_id');
+            $table->morphs('notifiable');
             $table->json('data');
             $table->timestamp('read_at')->nullable();
 
