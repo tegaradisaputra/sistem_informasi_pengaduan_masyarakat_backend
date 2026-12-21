@@ -16,6 +16,10 @@ class Role extends Model
         'name'
     ];
 
+    public const WARGA = 'warga';
+    public const PETUGAS = 'petugas';
+    public const ADMIN = 'admin';
+
     public function users(): HasMany {
         return $this->hasMany(User::class);
     }

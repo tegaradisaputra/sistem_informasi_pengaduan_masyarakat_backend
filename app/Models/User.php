@@ -12,10 +12,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
+use Illuminate\Support\Str;
 
 // #[Fillable(['name', 'email', 'password'])]
 // #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable
+class User extends Authenticatable implements JWTSubject
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, SoftDeletes;
@@ -53,6 +55,21 @@ class User extends Authenticatable
         return $this->belongsTo(Role::class);
     }
 
+    public function hasRole(string ...$roles): bool {
+        $currentRole = $this->role?->name;
+
+        if ($currentRole === null) {
+            return false;
+        }
+
+        $normalizedCurrent = Str::lower(trim($currentRole));
+        $normalizedAllowed = array_map(
+            static fn (string $role): string => Str::lower(trim($role)),
+            $roles
+        );
+        return in_array($normalizedCurrent, $normalizedAllowed, true);
+    }
+
     public function complaints(): HasMany
     {
         return $this->hasMany(Complaint::class, 'reporter_id');
@@ -76,5 +93,16 @@ class User extends Authenticatable
     public function attachments(): HasMany
     {
         return $this->hasMany(Attachment::class, 'uploaded_by');
+    }
+
+    // get jwt subjects
+    public function getJWTIdentifier(): mixed {
+        return $this->getKey();
+    }
+
+    public function getJWTCustomClaims(): array {
+        return [
+            'role' => $this->role?->name
+        ];
     }
 }
