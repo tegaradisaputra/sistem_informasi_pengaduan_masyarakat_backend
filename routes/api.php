@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
-use App\Http\Controllers\ComplaintController;
+use App\Http\Controllers\Api\ComplaintController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->group(function () {
@@ -15,7 +15,6 @@ Route::prefix('auth')->group(function () {
     });
 });
 
-
 Route::middleware('auth:api')->group(function () {
-    Route::post('complaints', [ComplaintController::class. 'store']);
+    Route::post('complaints', [ComplaintController::class, 'store']);
 });
