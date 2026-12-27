@@ -15,6 +15,6 @@ Route::prefix('auth')->group(function () {
     });
 });
 
-Route::middleware('auth:api')->group(function () {
+Route::middleware(['auth:api', 'role:warga'])->group(function () {
     Route::post('complaints', [ComplaintController::class, 'store']);
 });

@@ -5,6 +5,7 @@ namespace Tests\Feature\Api;
 use App\Models\Category;
 use App\Models\Complaint;
 use App\Models\ComplaintStatusHistory;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
@@ -166,6 +167,24 @@ class ComplaintControllerTest extends TestCase
 
         $response->assertUnprocessable()
             ->assertJsonValidationErrors(['latitude', 'longitude']);
+
+        $this->assertDatabaseCount('complaints', 0);
+        $this->assertDatabaseCount('complaint_status_histories', 0);
+    }
+
+    public function test_non_warga_cannot_create_complaint_and_receives_403(): void
+    {
+        $adminRole = Role::query()->firstOrCreate(['name' => Role::ADMIN]);
+        $admin = User::factory()->create(['role_id' => $adminRole->id]);
+        $category = Category::query()->create([
+            'name' => 'Infrastruktur',
+            'description' => 'Masalah fasilitas umum.',
+            'is_active' => true,
+        ]);
+
+        $this->withHeaders($this->authorizationHeaders($admin))
+            ->postJson('/api/complaints', $this->validPayload($category))
+            ->assertForbidden();
 
         $this->assertDatabaseCount('complaints', 0);
         $this->assertDatabaseCount('complaint_status_histories', 0);
