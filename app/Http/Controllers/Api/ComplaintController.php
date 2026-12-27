@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreComplaintRequest;
+use App\Models\Category;
 use App\Models\Complaint;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
@@ -11,6 +12,16 @@ use Illuminate\Support\Str;
 
 class ComplaintController extends Controller
 {
+    public function categories(): JsonResponse
+    {
+        return response()->json([
+            'data' => Category::query()
+                ->where('is_active', true)
+                ->orderBy('name')
+                ->get(['id', 'name']),
+        ]);
+    }
+
     public function store(StoreComplaintRequest $request): JsonResponse
     {
         $data = $request->validated();

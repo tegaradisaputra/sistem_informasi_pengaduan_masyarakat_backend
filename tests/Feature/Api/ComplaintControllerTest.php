@@ -26,6 +26,25 @@ class ComplaintControllerTest extends TestCase
         parent::tearDown();
     }
 
+    public function test_categories_endpoint_returns_only_active_categories(): void
+    {
+        Category::query()->create([
+            'name' => 'Infrastruktur',
+            'description' => 'Masalah fasilitas umum.',
+            'is_active' => true,
+        ]);
+        Category::query()->create([
+            'name' => 'Nonaktif',
+            'description' => 'Kategori yang tidak tersedia.',
+            'is_active' => false,
+        ]);
+
+        $this->getJson('/api/categories')
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.name', 'Infrastruktur');
+    }
+
     public function test_authenticated_user_can_create_complaint_with_reference_and_initial_status_history(): void
     {
         $user = User::factory()->create();
